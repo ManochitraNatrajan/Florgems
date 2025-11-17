@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Florgems - Product Details</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: #f9f9f9; color: #333; }
+
+        /* Header */
+        header { background-color: #d4a373; padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { color: #fff; cursor: pointer; font-size: 28px; }
+        nav a { color: #fff; text-decoration: none; margin-left: 25px; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+
+        /* Product Details Section */
+        .product-details { display: flex; flex-wrap: wrap; padding: 50px 20px; gap: 50px; justify-content: center; }
+        .product-image { flex: 1 1 300px; max-width: 400px; }
+        .product-image img { width: 100%; border-radius: 10px; }
+        .product-info { flex: 1 1 300px; max-width: 500px; }
+        .product-info h2 { font-size: 32px; margin-bottom: 15px; }
+        .product-info p { font-size: 18px; margin-bottom: 20px; color: #555; }
+        .price { font-size: 24px; font-weight: bold; margin-bottom: 20px; }
+        .quantity { margin-bottom: 20px; }
+        .quantity input { width: 60px; padding: 5px; font-size: 16px; text-align: center; }
+        .add-cart { padding: 12px 25px; background-color: #b5651d; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        .add-cart:hover { background-color: #8c4412; }
+
+        /* Footer */
+        footer { background-color: #333; color: #fff; text-align: center; padding: 20px; margin-top: 50px; }
+
+        @media(max-width: 768px){
+            .product-details { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1 onclick="window.location.href='index.html'">Florgems</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html">Cart</a>
+        </nav>
+    </header>
+
+    <!-- Product Details -->
+    <section class="product-details">
+        <div class="product-image">
+            <img src="https://via.placeholder.com/400x400?text=Flower+Bouquet" alt="Flower Bouquet">
+        </div>
+        <div class="product-info">
+            <h2>Flower Bouquet</h2>
+            <p>Fresh and beautiful flower bouquet, perfect for birthdays, anniversaries, or special occasions.</p>
+            <div class="price">₹499</div>
+            <div class="quantity">
+                Quantity: <input type="number" value="1" min="1">
+            </div>
+            <button class="add-cart" onclick="addToCart()">Add to Cart</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 Florgems. All rights reserved.
+    </footer>
+
+    <script>
+        function addToCart() {
+            let quantity = document.querySelector('.quantity input').value;
+            alert('Added ' + quantity + ' item(s) to cart!');
+            // Here you can add code to actually store in cart
+        }
+    </script>
+
+</body>
+</html>

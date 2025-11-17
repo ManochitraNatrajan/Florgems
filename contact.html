@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Florgems - Contact Us</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: #f9f9f9; color: #333; }
+
+        /* Header */
+        header { background-color: #d4a373; padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { color: #fff; cursor: pointer; font-size: 28px; }
+        nav a { color: #fff; text-decoration: none; margin-left: 25px; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+
+        /* Contact Section */
+        .contact { padding: 50px 20px; max-width: 600px; margin: auto; }
+        .contact h2 { font-size: 32px; margin-bottom: 20px; text-align: center; }
+        .contact p { font-size: 18px; margin-bottom: 30px; text-align: center; color: #555; }
+        form { display: flex; flex-direction: column; gap: 15px; }
+        form input, form textarea { padding: 10px; font-size: 16px; border-radius: 5px; border: 1px solid #ccc; }
+        form button { padding: 12px; font-size: 16px; background-color: #b5651d; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+        form button:hover { background-color: #8c4412; }
+
+        /* Footer */
+        footer { background-color: #333; color: #fff; text-align: center; padding: 20px; margin-top: 50px; }
+
+        @media(max-width: 768px){
+            header { flex-direction: column; align-items: flex-start; }
+            nav { margin-top: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1 onclick="window.location.href='index.html'">Florgems</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html">Cart</a>
+        </nav>
+    </header>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <h2>Contact Us</h2>
+        <p>Have questions or want to place a custom order? Send us a message and we’ll get back to you promptly.</p>
+        <form onsubmit="submitForm(event)">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 Florgems. All rights reserved.
+    </footer>
+
+    <script>
+        function submitForm(event) {
+            event.preventDefault();
+            alert('Thank you! Your message has been sent.');
+            event.target.reset();
+        }
+    </script>
+
+</body>
+</html>

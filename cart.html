@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Florgems - Cart & Checkout</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: #f9f9f9; color: #333; }
+
+        /* Header */
+        header { background-color: #d4a373; padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { color: #fff; cursor: pointer; font-size: 28px; }
+        nav a { color: #fff; text-decoration: none; margin-left: 25px; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+
+        /* Cart Section */
+        .cart-section { padding: 50px 20px; max-width: 900px; margin: auto; }
+        h2 { font-size: 32px; margin-bottom: 30px; text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        th, td { padding: 15px; text-align: center; border-bottom: 1px solid #ccc; }
+        th { background-color: #fdf0e0; }
+        input[type="number"] { width: 60px; padding: 5px; font-size: 16px; text-align: center; }
+        .remove { background-color: #b5651d; color: #fff; border: none; padding: 5px 10px; cursor: pointer; border-radius: 5px; }
+        .remove:hover { background-color: #8c4412; }
+
+        /* Total & Checkout */
+        .total { text-align: right; font-size: 20px; margin-bottom: 20px; }
+        .checkout-form { background-color: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 500px; margin: auto; }
+        .checkout-form h3 { margin-bottom: 20px; text-align: center; }
+        .checkout-form input, .checkout-form textarea { width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 5px; border: 1px solid #ccc; font-size: 16px; }
+        .checkout-form button { padding: 12px; background-color: #b5651d; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; width: 100%; }
+        .checkout-form button:hover { background-color: #8c4412; }
+
+        /* Footer */
+        footer { background-color: #333; color: #fff; text-align: center; padding: 20px; margin-top: 50px; }
+
+        @media(max-width: 768px){
+            header { flex-direction: column; align-items: flex-start; }
+            nav { margin-top: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1 onclick="window.location.href='index.html'">Florgems</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html">Cart</a>
+        </nav>
+    </header>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <h2>Your Cart</h2>
+        <table id="cart-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price (₹)</th>
+                    <th>Quantity</th>
+                    <th>Subtotal (₹)</th>
+                    <th>Remove</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Flower Bouquet</td>
+                    <td class="price">499</td>
+                    <td><input type="number" value="1" min="1" onchange="updateCart()"></td>
+                    <td class="subtotal">499</td>
+                    <td><button class="remove" onclick="removeItem(this)">Remove</button></td>
+                </tr>
+                <tr>
+                    <td>Gift Hamper</td>
+                    <td class="price">799</td>
+                    <td><input type="number" value="1" min="1" onchange="updateCart()"></td>
+                    <td class="subtotal">799</td>
+                    <td><button class="remove" onclick="removeItem(this)">Remove</button></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="total">Total: ₹<span id="total">1298</span></div>
+
+        <!-- Checkout Form -->
+        <div class="checkout-form">
+            <h3>Checkout</h3>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="4" placeholder="Delivery Address" required></textarea>
+            <button onclick="checkout()">Place Order</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 Florgems. All rights reserved.
+    </footer>
+
+    <script>
+        function updateCart() {
+            let table = document.getElementById('cart-table');
+            let rows = table.getElementsByTagName('tbody')[0].rows;
+            let total = 0;
+            for (let i = 0; i < rows.length; i++) {
+                let price = parseFloat(rows[i].querySelector('.price').innerText);
+                let qty = parseInt(rows[i].querySelector('input').value);
+                let subtotal = price * qty;
+                rows[i].querySelector('.subtotal').innerText = subtotal;
+                total += subtotal;
+            }
+            document.getElementById('total').innerText = total;
+        }
+
+        function removeItem(btn) {
+            let row = btn.parentElement.parentElement;
+            row.remove();
+            updateCart();
+        }
+
+        function checkout() {
+            alert('Thank you for your order! Your order has been placed.');
+            // You can add form submission or payment integration here
+        }
+
+        // Initialize cart total
+        updateCart();
+    </script>
+
+</body>
+</html>
